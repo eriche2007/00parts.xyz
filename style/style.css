@@ -1,29 +1,33 @@
 /* I tried making a site that's somewhat similar to the style of an artist that I like! */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
 
-
-
+/* Planet Kosmos by Mads Rydahl / The Planet (http://www.planet.dk/fonts/), free for noncommercial use */
 @font-face {
     font-family: 'Planet_Kosmos';
-    src: url('../media/fonts/Planet_Kosmos.woff');
+    src: url('../media/fonts/Planet_Kosmos.woff') format('woff');
+    font-display: swap;
 }
 
 :root {
-    --theme: #81cdcd;
+    --theme: #54cecc;
     --text: #000000;
-    --text-secondary: #828282;
-    --line: #bababa;
-    --theme-dark: #222222;
+    --text-secondary: #333333;
+    --line: rgba(255, 255, 255, 0.25);
+    --theme-dark: color-mix(in srgb, var(--theme), #000000 16%);
     --panel-color: color-mix(in srgb, #000000 15%, transparent);
-    --font-main: 'Planet_Kosmos', sans-serif;
-    --font-navbar: 'Archivo';
+    --font-main: 'Planet_Kosmos', 'Archivo', sans-serif;
+    --font-navbar: 'Archivo', sans-serif;
     --font-body: monospace;
     --pad-m: 0.5rem;
     --pad-l: 1.5rem;
     --pad-xl: 2.5rem;
-    --line: rgba(255, 255, 255, 0.2);
-    --mouse-x: 0;
-    --mouse-y: 0;
+    --grid: 75px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-slam: cubic-bezier(0.07, 1, 0.1, 1);
+    --speed: 0.2s;
+    --color-speed: 0.9s;
+    --mouse-x: 0px;
+    --mouse-y: 0px;
 }
 
 *,
@@ -33,6 +37,7 @@
     margin: 0;
 }
 
+/* ---------- links (in link, visited, hover, active order) ---------- */
 a:link,
 a:visited {
     color: var(--text);
@@ -48,126 +53,357 @@ a:visited {
 
 a:hover {
     text-decoration: underline;
-    animation: text-swell 0.5s ease forwards;
-
-    img {
-        animation: img-swell 0.3s ease forwards;
-    }
+    text-shadow: 0 0 6px #ffffff;
 }
 
 a:active {
     text-decoration-color: beige;
 }
 
+a:hover img,
 #logo:hover img {
     animation: img-swell 0.3s ease forwards;
 }
 
-@keyframes text-swell{
-    to {
-        transform: scale(1.2)
-    }
-}
-
-@keyframes img-swell{
+@keyframes img-swell {
     to {
         transform: scale(1.05);
     }
 }
 
-
+/* ---------- page + background ---------- */
 html {
     scroll-behavior: smooth;
     background-color: var(--theme);
-    transition: background-color 0.3s ease-in-out;
+    transition: background-color var(--color-speed) var(--ease);
 }
 
 body {
-    margin: 0px;
-    display: flow-root;
+    position: relative;
+    min-height: 100vh;
     color: var(--text);
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+}
+
+::selection {
+    background: #ffffff;
+    color: var(--theme-dark);
+}
+
+/* sliding grid that also follows the mouse */
+body::before {
+    content: "";
+    position: fixed;
+    top: calc(var(--grid) * -1);
+    left: calc(var(--grid) * -1);
+    right: 0;
+    bottom: 0;
+    z-index: -5;
+    pointer-events: none;
     background-image:
         linear-gradient(to right, var(--line) 2px, transparent 2px),
         linear-gradient(to bottom, var(--line) 2px, transparent 2px);
-    background-size: 75px 75px;
-    background-position: calc(0 + var(--mouse-x)) calc(0 + var(--mouse-y));
-    background-attachment: fixed;
-
-    /* Little cool grid shifting animation, 75px so that it shifts seamlessly */
-    animation: shift-grid 5s linear infinite;
+    background-size: var(--grid) var(--grid);
+    background-position: var(--mouse-x) var(--mouse-y);
+    animation: shift-grid 18s linear infinite;
 }
 
+/* soft vignette */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 35% 45%,
+            transparent 40%,
+            color-mix(in srgb, var(--theme), #000000 22%) 130%);
+}
+
+/* 75px grid moving 75px, so it loops seamlessly */
 @keyframes shift-grid {
     to {
-        background-position: 
-            var(--mouse-x) 
-            var(--mouse-y);
+        transform: translate(var(--grid), var(--grid));
     }
 }
 
+/* giant spinning "00" (added by JS) */
+.bg-logo {
+    position: fixed;
+    top: 50%;
+    left: 22%;
+    width: 150vh;
+    height: 150vh;
+    margin: -75vh 0 0 -75vh;
+    z-index: -4;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-main);
+    font-size: 62vh;
+    line-height: 1;
+    color: #ffffff;
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+    animation: spin 60s linear infinite;
+    user-select: none;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* big photo wall behind the page (added by JS) */
+.bg-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: luminosity;  /* takes on the section color */
+    -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 75%);
+}
+
+.bg-gallery-track {
+    columns: 6 220px;
+    column-gap: 18px;
+    padding: 0 18px;
+    animation: waterfall 160s linear infinite;
+}
+
+.bg-gallery-track img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 18px;
+    break-inside: avoid;
+}
+
+/* ---------- enter screen (added by JS when the browser blocks autoplay) ---------- */
+.enter {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-content: center;
+    gap: var(--pad-l);
+    text-align: center;
+    background-color: var(--theme);
+    cursor: pointer;
+    transition: opacity 0.6s var(--ease), visibility 0.6s;
+}
+
+.enter h2 {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: clamp(56px, 12vw, 180px);
+    line-height: 1;
+    color: var(--text);
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.6);
+    animation: slam-in 2s var(--ease-slam) backwards;
+}
+
+.enter p {
+    font-family: var(--font-navbar);
+    font-weight: 900;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    animation: blink 1.4s ease-in-out infinite;
+}
+
+.enter.gone {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* ---------- loading animation (the 00 draws itself, then the star bursts out of its gap) ---------- */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    background-color: #ffffff;  /* black and white only */
+    pointer-events: none;
+    animation: loader-out 0.5s var(--ease) 1.9s forwards;
+}
+
+#loader svg {
+    width: min(220px, 45vw);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.25));
+}
+
+#loader path {
+    fill: white;
+    fill-rule: evenodd;  /* keeps the hole inside the 0 see-through */
+    fill-opacity: 0;
+    stroke: black;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s var(--ease) forwards, fill-in 0.3s ease 0.9s forwards;
+}
+
+#loader .swoosh {
+    animation-delay: 0.2s, 1s;
+}
+
+#loader .star {
+    fill-opacity: 1;
+    stroke-dashoffset: 0;
+    transform-box: view-box;
+    transform-origin: 1770px 1048px;  /* the star's center point, in the middle of the 00's gap */
+    animation: burst 0.6s cubic-bezier(0.2, 1.8, 0.4, 1) 1.05s backwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fill-in {
+    to {
+        fill-opacity: 1;
+    }
+}
+
+@keyframes burst {
+    from {
+        transform: scale(0);
+    }
+}
+
+@keyframes loader-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ---------- header ---------- */
 header {
-    /* position: fixed;
-    top: 0;
-    left: 0;
-    right: 0; */
     position: sticky;
     top: 0;
-    
     z-index: 100;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--pad-l);
     padding: var(--pad-m) var(--pad-l);
     border-bottom: 1px solid var(--line);
     background-color: var(--theme);
-    transition: background-color 0.3s ease-in-out;
-    gap: 24px;
+    transition: background-color var(--color-speed) var(--ease);
 
-   ul {
+    ul {
         display: flex;
         align-items: center;
-        gap: 24px;
-        margin: 0 0 0 48px;
+        gap: var(--pad-l);
+        margin: 0 0 0 auto;
         padding: 0;
         list-style: none;
 
         li a {
+            --bar: 2px;
+            position: relative;
             display: inline-block;
-            padding: var(--pad-m);
+            padding: 2px 22px 2px 20px;
             color: var(--text);
             text-decoration: none;
             text-transform: uppercase;
             font-family: var(--font-navbar);
             font-weight: 900;
             font-stretch: 125%;
-            font-size: 30px;
-            line-height: 1;
+            font-size: clamp(18px, 1.9vw, 30px);
+            line-height: 1.2;
             white-space: nowrap;
+            box-shadow: inset var(--bar) 0 var(--text);
+            transition: box-shadow var(--speed) var(--ease);
         }
 
-        li a:hover, li a:active {
-            text-decoration: underline;
+        /* tinted plate behind each nav word with a cut corner */
+        li a::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-color: var(--panel-color);
+            -webkit-mask-image: linear-gradient(315deg, transparent 9px, #ffffff 10px);
+            mask-image: linear-gradient(315deg, transparent 9px, #ffffff 10px);
+            opacity: 0;
+            transition: opacity var(--speed) var(--ease);
         }
+
+        li a:visited {
+            text-decoration: none;
+        }
+
+        li a:hover,
+        li a:focus-visible,
+        li a.active {
+            --bar: 12px;
+            text-decoration: none;
+            outline: none;
+        }
+
+        li a:hover::before,
+        li a.active::before {
+            opacity: 1;
+        }
+
+        /* click "ping" outline */
+        li a.ping::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid #ffffff;
+            border-radius: 6px 6px 20px 6px;
+            filter: drop-shadow(0 0 4px #ffffff);
+            animation: ping 0.4s forwards;
+            pointer-events: none;
+        }
+    }
+
+    audio {
+        flex-shrink: 0;
+        width: 250px;
+    }
+}
+
+@keyframes ping {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.1, 1.3);
+        opacity: 0;
     }
 }
 
 header > a {
-    /* display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    border: 20px solid var(--line); */
     display: block;
-    width: auto;
-    height: auto;
-    border: none;
-    padding: 0;
-    margin-right: 48px;
+    flex-shrink: 0;
+    line-height: 0;
 }
 
 header img {
@@ -177,149 +413,536 @@ header img {
     object-fit: contain;
 }
 
-#logo {
-    padding: var(--pad-m);
+/* "welcome, listener" text next to the logo (added by JS) */
+.user-meta {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    .now {
+        display: block;
+        opacity: 0.8;
+    }
+
+    .now::before {
+        content: "✱ ";
+    }
 }
 
-
+/* ---------- sections: title on top, content below ---------- */
 main > section {
-    min-height: 75vh;
-    padding: 150px var(--pad-xl) 100px;
+    position: relative;
+    min-height: 90vh;
+    padding: 120px 8vw 100px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     justify-content: center;
-    /* background-color: var(--theme); */
+    align-items: flex-start;
+    gap: var(--pad-xl);
+    scroll-margin-top: 40px;
 }
 
 section > h1 {
-    align-content: center;
-    margin-left: var(--pad-xl);
-    padding: var(--pad-l);
+    position: relative;
     font-family: var(--font-main);
-    font-size: 3rem;
-    line-height: 1;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.95;
     color: var(--text);
-    margin-top: 1rem;
-    /* border-radius: 5px;
-    border: var(--line) 1px solid; */
+    text-shadow:
+        0 0 18px rgba(255, 255, 255, 0.55),
+        0 4px 0 color-mix(in srgb, var(--theme), #ffffff 35%);
 }
 
-#about {
-    margin-left: var(--pad-l);
-    padding: var(--pad-l);
-
+/* giant striped section number behind each title (data-num set by JS) */
+section > h1::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -0.06em;
+    bottom: -0.12em;
+    z-index: -1;
+    font-size: 3.4em;
+    line-height: 1;
+    color: transparent;
+    text-shadow: none;
+    background-image: linear-gradient(45deg,
+            #ffffff 0, transparent 10%, transparent 40%,
+            #ffffff 50%, transparent 60%, transparent 90%, #ffffff 100%);
+    background-size: 5px 5px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
 }
 
-#about > p {
-    margin-left: var(--pad-xl);
+/* panels: about text and the two cards */
+#about > p,
+.music_display,
+.sd_snippet {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
     padding: var(--pad-l);
     background-color: var(--panel-color);
-    border-radius: 5px;
-    border: var(--line) 10px solid;
-    max-width: 60%;
+    border-radius: 0 4px 4px 4px;
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: box-shadow var(--speed) var(--ease),
+        transform var(--speed) var(--ease);
+}
 
-    i {
-        font-style: normal;
-        color: var(--text-secondary);
+#about > p:hover,
+.music_display:hover,
+.sd_snippet:hover {
+    box-shadow: 12px 12px 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+#about > p i {
+    font-style: normal;
+    color: var(--text-secondary);
+}
+
+/* vertical rotated tab on each panel (added by JS) */
+.tab {
+    position: absolute;
+    top: 0;
+    right: calc(100% + 4px);
+    width: 140px;
+    height: 22px;
+    padding-right: 10px;
+    transform-origin: 100% 0;
+    transform: rotate(-90deg);
+    background-color: var(--panel-color);
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 4px 0 0;
+    font-size: 11px;
+    line-height: 22px;
+    letter-spacing: 0.12em;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tab::after {
+    content: " ✱";
+}
+
+/* card media */
+.music_display img,
+.sd_snippet video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color var(--speed) var(--ease),
+        box-shadow var(--speed) var(--ease);
+}
+
+.music_display:hover img,
+.sd_snippet:hover video {
+    border-color: #ffffff;
+    box-shadow: 0 4px 0 #ffffff;
+}
+
+.music_display > a {
+    display: block;
+}
+
+.music_display p,
+.sd_snippet p {
+    margin-top: var(--pad-m);
+}
+
+/* first line of each card is the title */
+.music_display p:first-of-type,
+.sd_snippet p:first-of-type {
+    font-family: var(--font-navbar);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: letter-spacing var(--speed) var(--ease);
+}
+
+.music_display:hover p:first-of-type,
+.sd_snippet:hover p:first-of-type {
+    letter-spacing: 0.07em;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.music_display p i {
+    font-style: normal;
+}
+
+/* arrow that slides in on card hover */
+.music_display::after,
+.sd_snippet::after {
+    content: "↗";
+    position: absolute;
+    right: var(--pad-l);
+    bottom: var(--pad-l);
+    font-size: 22px;
+    line-height: 1;
+    opacity: 0;
+    transform: translate(-8px, 8px);
+    transition: opacity var(--speed) var(--ease),
+        transform var(--speed) var(--ease);
+}
+
+.music_display:hover::after,
+.sd_snippet:hover::after {
+    opacity: 0.6;
+    transform: none;
+}
+
+/* ---------- contact section ---------- */
+.contact_list {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pad-l);
+
+    a {
+        position: relative;
+        display: block;
+        padding: var(--pad-l);
+        background-color: var(--panel-color);
+        border-radius: 0 4px 4px 4px;
+        box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        font-size: 18px;
+        overflow-wrap: anywhere;
+        transition: box-shadow var(--speed) var(--ease),
+            transform var(--speed) var(--ease);
+    }
+
+    a:hover {
+        box-shadow: 12px 12px 0 rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+
+    /* label on top of each contact card */
+    a > span {
+        display: block;
+        margin-bottom: var(--pad-m);
+        font-family: var(--font-navbar);
+        font-weight: 700;
+        font-stretch: 112%;
+        font-size: 24px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    a::after {
+        content: "↗";
+        position: absolute;
+        right: var(--pad-l);
+        top: var(--pad-l);
+        font-size: 22px;
+        line-height: 1;
+        opacity: 0;
+        transition: opacity var(--speed) var(--ease);
+    }
+
+    a:hover::after {
+        opacity: 0.6;
     }
 }
 
-#music {
-    margin-left: var(--pad-l);
-    padding: var(--pad-l);
+/* ---------- photography waterfall ---------- */
+#photography {
+    position: relative;
+    margin: 0 6vw 100px;
+    padding: var(--pad-m);
+    background-color: var(--panel-color);
+    border-radius: 0 4px 4px 4px;
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    h2 {
+        margin-bottom: var(--pad-m);
+        font-family: var(--font-navbar);
+        font-weight: 900;
+        font-stretch: 125%;
+        font-size: 16px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    h2::before {
+        content: "✱ ";
+    }
 }
 
-.music_display, .sd_snippet {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+/* the window only shows part of the photos; the track slides up through it */
+.photo_window {
+    height: 420px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.photo_track {
+    animation: waterfall 70s linear infinite;
+}
+
+.photo_window:hover .photo_track {
+    animation-play-state: paused;
+}
+
+/* two copies of the grid sit on top of each other, so moving up by half loops seamlessly */
+@keyframes waterfall {
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+.photo_grid {
+    column-count: 2;
+    column-gap: 6px;
+    padding-bottom: 6px;
 
     img {
-        margin-left: var(--pad-l);
-        padding: var(--pad-l);
-        width: 400px;
+        display: inline-block;
+        vertical-align: top;
+        width: 100%;
         height: auto;
+        margin-bottom: 6px;
+        border: 2px solid transparent;
+        border-radius: 3px;
+        break-inside: avoid;
+        cursor: zoom-in;
+        transition: border-color var(--speed) var(--ease),
+            filter var(--speed) var(--ease);
     }
 
-    
-    audio {
-        margin-left: var(--pad-l);
-        padding: var(--pad-l);
-        width: 640px;
-        height: auto;
-    }
-
-    p {
-        margin-left: var(--pad-l);
-        padding-left: var(--pad-l);
-        text-align: center;
-        width: 290px;
-        line-height: 1.5;
+    img:hover {
+        border-color: #ffffff;
+        filter: brightness(1.1);
     }
 }
 
-#sound_design {
-    margin-left: var(--pad-l);
-    padding: var(--pad-l);
-}
-
-.sd_snippet {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    h1 {
-        color: var(--text);
-    }
-
-    
-    video {
-        margin-left: var(--pad-l);
-        padding: var(--pad-l);
-        width: 640px;
-        height: auto;
-    }
-
-    p {
-        margin-left: var(--pad-l);
-        padding-left: var(--pad-l);
-        text-align: center;
-        width: 290px;
-        line-height: 1.5;
-        color: var(--text);
-    }
-}
-
-
-footer {
-    display: flex;
-    justify-content: center;
-    position: sticky;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--panel-color);
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    padding: var(--pad-m);
+/* full-size photo view (added by JS) */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: grid;
+    place-content: center;
+    justify-items: center;
     gap: var(--pad-m);
+    padding: var(--pad-l);
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+    cursor: zoom-out;
+
+    img {
+        max-width: 90vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        border: 2px solid #ffffff;
+        border-radius: 4px;
+        animation: slam-in 0.8s var(--ease-slam);
+    }
+
+    p {
+        font-size: 13px;
+    }
 }
 
+.lightbox[hidden] {
+    display: none;
+}
 
-@media (max-width: 600px) {
+/* on wide screens the gallery becomes a small box in the top-right corner */
+@media (min-width: 1100px) {
+    #photography {
+        position: fixed;
+        top: calc(var(--header-h, 70px) + 24px);
+        right: 2vw;
+        z-index: 40;
+        width: 260px;
+        margin: 0;
+    }
+
+    .photo_window {
+        height: 46vh;
+    }
+
+    /* keep the sections clear of the gallery */
+    main > section {
+        padding-right: calc(260px + 5vw);
+    }
+}
+
+/* ---------- footer: socials bar ---------- */
+footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--pad-l);
+    padding: var(--pad-m);
+    background-color: var(--panel-color);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-navbar);
+    font-stretch: 115%;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    a {
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background-color var(--speed) var(--ease),
+            transform var(--speed) var(--ease);
+    }
+
+    a:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+    }
+
+    flex-wrap: wrap;
+    row-gap: 0;
+
+    /* font credit on its own small line under the links */
+    .credits {
+        flex-basis: 100%;
+        text-align: center;
+        font-family: var(--font-body);
+        font-stretch: normal;
+        font-size: 0.7rem;
+        text-transform: none;
+        letter-spacing: 0;
+        opacity: 0.8;
+
+        a {
+            padding: 0;
+            text-decoration: underline;
+        }
+    }
+
+    /* divider bar after "Email me", like tsubi's socials row */
+    > a:first-child::after {
+        content: "";
+        display: inline-block;
+        width: 2px;
+        height: 1.2em;
+        margin-left: var(--pad-l);
+        background: var(--text);
+        vertical-align: middle;
+    }
+}
+
+/* ---------- sound buttons + version tag (added by JS) ---------- */
+.sound-buttons {
+    position: fixed;
+    right: 4vw;
+    bottom: 90px;
+    z-index: 60;
+    display: flex;
+    gap: var(--pad-m);
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: #ffffff;
+        color: #000000;
+        cursor: crosshair;
+        opacity: 0.45;
+        transition: opacity var(--speed) var(--ease),
+            transform var(--speed) var(--ease);
+    }
+
+    button.on {
+        opacity: 1;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+    }
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.version-tag {
+    position: fixed;
+    left: 4vw;
+    bottom: 90px;
+    z-index: 60;
+    padding: 3px 6px;
+    border: 1px solid #ffffff;
+    background-color: var(--theme);
+    font-size: 10px;
+    pointer-events: none;
+    transition: background-color var(--color-speed) var(--ease);
+}
+
+/* ---------- intro "slam-in" + scroll reveal ---------- */
+.slam {
+    animation: slam-in 2.6s var(--ease-slam) backwards;
+    animation-delay: calc(var(--i, 0) * 0.18s);
+}
+
+@keyframes slam-in {
+    from {
+        opacity: 0;
+        transform: translateX(-6vw);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+    transition: opacity 0.8s var(--ease),
+        transform 0.8s var(--ease),
+        filter 0.8s var(--ease),
+        box-shadow var(--speed) var(--ease);
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+/* ---------- mobile (one column) ---------- */
+@media (max-width: 900px) {
     header {
         position: static;
         flex-wrap: wrap;
         gap: var(--pad-m);
 
         ul {
+            flex-wrap: wrap;
             margin: 0;
+            gap: var(--pad-m);
 
             li a {
-                font-size: 20px;
+                font-size: 18px;
+                padding: 2px 10px;
             }
         }
 
@@ -328,63 +951,106 @@ footer {
         }
     }
 
-    header > a {
-        margin-right: 0;
-    }
-
-    #about,
-    #music,
-    #sound_design {
-        margin-left: 0;
-        padding: 4rem 1rem;
-    }
-
-    section > h1 {
-        margin-left: 0;
-        padding-left: 0;
-        font-size: 2rem;
-    }
-
-    #about > p {
-        margin-left: 0;
-        max-width: 100%;
-    }
-
-    .music_display img,
-    .sd_snippet video {
-        width: 100%;
-        margin-left: 0;
-        padding: 0;
-    }
-
-    .music_display p,
-    .sd_snippet p {
-        width: auto;
-        margin-left: 0;
-        padding-left: 0;
-    }
-}
-
-@media (min-width: 600px) {
     main > section {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        align-items: center;
+        min-height: auto;
+        padding: 80px 6vw 80px;
     }
 
-    #about > p {
-        max-width: none;
+    .tab,
+    .version-tag {
+        display: none;
+    }
+
+    .sound-buttons {
+        bottom: 130px;
+    }
+
+    .bg-logo {
+        left: 50%;
     }
 }
 
+/* ---------- desktop (two columns under each title) ---------- */
+@media (min-width: 901px) {
+    #about > p {
+        column-count: 2;
+        column-gap: var(--pad-xl);
+    }
+
+    .music_display,
+    .sd_snippet {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: var(--pad-xl);
+        align-content: center;
+    }
+
+    /* media on the left, text stacked on the right */
+    .music_display > a,
+    .sd_snippet > video {
+        grid-row: 1 / span 4;
+    }
+
+    .music_display > p,
+    .sd_snippet > p {
+        grid-column: 2;
+    }
+
+    .music_display > p:first-of-type,
+    .sd_snippet > p:first-of-type {
+        margin-top: 0;
+    }
+
+    /* contact cards in two columns */
+    .contact_list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- dark mode: darker version of each section color, white text ---------- */
 @media (prefers-color-scheme: dark) {
     :root {
         --text: #ffffff !important;
         --text-secondary: #bbbbbb;
+        --panel-color: color-mix(in srgb, #000000 35%, transparent);
     }
 
     html,
-    header {
-        background-color: color-mix(in srgb, var(--theme) 25%, black);
+    header,
+    .enter,
+    .version-tag {
+        background-color: color-mix(in srgb, var(--theme) 30%, #000000);
+    }
+
+    section > h1 {
+        text-shadow:
+            0 0 18px rgba(255, 255, 255, 0.4),
+            0 4px 0 color-mix(in srgb, var(--theme), #000000 40%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    #loader {
+        display: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* no sliding: let visitors scroll the gallery themselves */
+    .photo_window {
+        overflow-y: auto;
+    }
+
+    .photo_grid[aria-hidden] {
+        display: none;
     }
 }

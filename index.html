@@ -8,13 +8,21 @@
         <link rel="icon" href="media/svg/logo.svg" type="image/svg+xml">
     </head>
     <body>
+        <div id="loader" aria-hidden="true">
+            <svg viewBox="0 0 2048 2048" width="220" height="220">
+                <g transform="matrix(0.796423,0,0,0.651744,374.739,356.614)"><path class="box" d="M1835.29,529.466C1842.76,511.391 1840.72,490.778 1829.85,474.52C1818.97,458.261 1800.7,448.5 1781.14,448.5L756.752,448.5C695.178,448.5 639.675,485.615 616.153,542.52C532.857,744.032 336.705,1218.57 238.06,1457.21C224.93,1488.98 228.517,1525.2 247.624,1553.77C266.731,1582.35 298.837,1599.5 333.21,1599.5L1321.67,1599.5C1364.83,1599.5 1403.74,1573.48 1420.22,1533.6C1502.09,1335.55 1745.77,746.027 1835.29,529.466ZM1415.53,692.466C1423.01,674.391 1420.96,653.778 1410.09,637.52C1399.22,621.261 1380.95,611.5 1361.39,611.5L1041.75,611.5C980.178,611.5 924.675,648.615 901.153,705.52C841.637,849.504 727.502,1125.62 657.814,1294.21C644.684,1325.98 648.271,1362.2 667.378,1390.77C686.485,1419.35 718.591,1436.5 752.964,1436.5L1036.67,1436.5C1079.83,1436.5 1118.74,1410.48 1135.22,1370.6C1197.11,1220.89 1348.11,855.579 1415.53,692.466Z" pathLength="1" style="stroke-width:28.63px"/></g>
+                <g transform="matrix(1,0,-0.145402,1,213.914,27.0378)"><path class="swoosh" d="M1751.54,547C1350.24,250.598 410.056,290.695 221.58,912.326C201.459,979.08 196.189,1051.26 206.098,1124.37C295.597,1781.42 1133.09,1670.99 1849.47,1530C1200.52,1579.85 284.837,1609.55 352.351,1014.74C414.933,463.371 1321.65,428.088 1751.54,547Z" pathLength="1" style="stroke-width:22.4px"/></g>
+                <g transform="matrix(0.972407,0,0,0.651744,-512.995,305.899)"><path class="star" d="M1770,-8.396L1836.73,955.436L2419.71,1048L1836.73,1140.56L1770,2233.28L1703.27,1140.56L631.477,1048L1703.27,955.436L1770,-8.396Z" pathLength="1" style="stroke-width:25.17px"/></g>
+            </svg>
+        </div>
         <header>
             <a href="#about" id="logo"><img src="media/images/logo.png" alt="00.parts" width="340" height="100"></a>
             <ul>
                 <li><a href="#music">Music</a></li>
                 <li><a href="#sound_design">Sound Design</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-            <audio controls>
+            <audio controls autoplay loop>
                 <source src="media/audio/demo.mp3" type="audio/mpeg">
             </audio>
         </header>
@@ -32,7 +40,7 @@
                     <a href="https://music.163.com/#/song?id=3315574399">
                         <img src="media/images/contrail-1024.jpg" srcset="media/images/contrail-512.jpg 512w, media/images/contrail-1024.jpg 1024w" sizes="(min-width: 900px) 400px, 90vw" alt="Cover art for 航跡雲" width="290" height="290">
                     </a>
-                    <p><a href="https://music.163.com/#/song?id=1434567890">航跡雲</a></p>
+                    <p><a href="https://music.163.com/#/song?id=3315574399">航跡雲</a></p>
                     <p><i>Released Nov. 8 2025, <a href="https://music.163.com/#/artist?id=28864833">@SADRECORDS</a></i></p>
                 </div>
             </section>
@@ -49,11 +57,59 @@
             </section>
             
             
+            <section id="contact">
+                <h1>Contact</h1>
+                <div class="contact_list">
+                    <a href="mailto:zh3519@nyu.edu">
+                        <span>Email</span>
+                        zh3519@nyu.edu
+                    </a>
+                    <a href="https://www.instagram.com/00_parts_/">
+                        <span>Instagram</span>
+                        @00_parts_
+                    </a>
+                    <a href="https://space.bilibili.com/490162752?">
+                        <span>Bilibili</span>
+                        space.bilibili.com/490162752
+                    </a>
+                    <a href="https://music.163.com/#/artist?id=35946778">
+                        <span>NetEase Cloud Music</span>
+                        00parts
+                    </a>
+                </div>
+            </section>
+
         </main>
+        <aside id="photography">
+            <h2>Photography</h2>
+            <div class="photo_window">
+                <div class="photo_track">
+                    <div class="photo_grid">
+                    <img src="media/images/photography/DSC01666-1200.jpg" srcset="media/images/photography/DSC01666-400.jpg 400w, media/images/photography/DSC01666-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 13, 2026 · Tokyo, Japan" width="400" height="600">
+                    <img src="media/images/photography/DSC01432-1200.jpg" srcset="media/images/photography/DSC01432-400.jpg 400w, media/images/photography/DSC01432-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 12, 2026 · Japan" width="400" height="267">
+                    <img src="media/images/photography/DSC00699-Edit-1200.jpg" srcset="media/images/photography/DSC00699-Edit-400.jpg 400w, media/images/photography/DSC00699-Edit-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Apr 25, 2026 · Shanghai" width="400" height="225">
+                    <img src="media/images/photography/DSC01763-1200.jpg" srcset="media/images/photography/DSC01763-400.jpg 400w, media/images/photography/DSC01763-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 15, 2026 · Japan" width="400" height="600">
+                    <img src="media/images/photography/DSC01709-1200.jpg" srcset="media/images/photography/DSC01709-400.jpg 400w, media/images/photography/DSC01709-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 14, 2026 · Japan" width="400" height="225">
+                    <img src="media/images/photography/DSC02413-1200.jpg" srcset="media/images/photography/DSC02413-400.jpg 400w, media/images/photography/DSC02413-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Sep 6, 2026 · New York" width="400" height="600">
+                    <img src="media/images/photography/DSC01738-1200.jpg" srcset="media/images/photography/DSC01738-400.jpg 400w, media/images/photography/DSC01738-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 14, 2026 · Japan" width="400" height="267">
+                    <img src="media/images/photography/DSC02032-1200.jpg" srcset="media/images/photography/DSC02032-400.jpg 400w, media/images/photography/DSC02032-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 18, 2026 · Japan" width="400" height="267">
+                    <img src="media/images/photography/DSC01923-1200.jpg" srcset="media/images/photography/DSC01923-400.jpg 400w, media/images/photography/DSC01923-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 17, 2026 · Japan" width="400" height="600">
+                    <img src="media/images/photography/DSC01719-1200.jpg" srcset="media/images/photography/DSC01719-400.jpg 400w, media/images/photography/DSC01719-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Aug 14, 2026 · Japan" width="400" height="225">
+                    <img src="media/images/photography/DSC02417-1200.jpg" srcset="media/images/photography/DSC02417-400.jpg 400w, media/images/photography/DSC02417-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Sep 6, 2026 · New York" width="400" height="600">
+                    <img src="media/images/photography/DSC02456-1200.jpg" srcset="media/images/photography/DSC02456-400.jpg 400w, media/images/photography/DSC02456-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Sep 6, 2026 · New York" width="400" height="225">
+                    <img src="media/images/photography/DSC02653-1200.jpg" srcset="media/images/photography/DSC02653-400.jpg 400w, media/images/photography/DSC02653-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Nov 8, 2026 · New York" width="400" height="225">
+                    <img src="media/images/photography/IMG_2755-1200.jpg" srcset="media/images/photography/IMG_2755-400.jpg 400w, media/images/photography/IMG_2755-1200.jpg 1200w" sizes="(min-width: 1100px) 120px, 45vw" alt="Dec 4, 2026 · Hoboken, NJ" width="400" height="225">
+                    </div>
+                </div>
+            </div>
+        </aside>
+
         <footer>
             <a href="mailto:zh3519@nyu.edu">Email me</a>
             <a href="https://space.bilibili.com/490162752?">Bilibili</a>
             <a href="https://music.163.com/#/artist?id=35946778">NetEase</a>
+            <a href="https://www.instagram.com/00_parts_/">Instagram</a>
+            <p class="credits">Headings set in <a href="http://www.planet.dk/fonts/">Planet Kosmos</a> by Mads Rydahl / The Planet</p>
         </footer>
         <script src="scripts/script.js"></script>
     </body>
