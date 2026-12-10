@@ -6,10 +6,11 @@ const themes = {
     contact: "#ff9ec4",
 };
 
+// Sounds load once at the start, so they play right away instead of downloading on every hover
 const sounds = {
-    click: "media/audio/ui/click.ogg",
-    clack: "media/audio/ui/clack.ogg",
-    hover: "media/audio/ui/hover.ogg",
+    click: new Audio("media/audio/ui/click.ogg"),
+    clack: new Audio("media/audio/ui/clack.ogg"),
+    hover: new Audio("media/audio/ui/hover.ogg"),
 };
 
 const root = document.documentElement;
@@ -54,6 +55,7 @@ for (let i = 0; i < 2; i++) {
         const img = document.createElement("img");
         img.src = photo.srcset.split(" ")[0];
         img.alt = "";
+        img.decoding = "async";
         bgTrack.appendChild(img);
     });
 }
@@ -110,7 +112,7 @@ function slamIn() {
 
 function playSound(name) {
     if (!sfxOn || !unlocked) return;
-    const sound = new Audio(sounds[name]);
+    const sound = sounds[name].cloneNode();
     sound.volume = 0.3;
     sound.play().catch(() => {});
 }

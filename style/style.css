@@ -25,7 +25,7 @@
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-slam: cubic-bezier(0.07, 1, 0.1, 1);
     --speed: 0.2s;
-    --color-speed: 0.9s;
+    --color-speed: 0.5s;
 }
 
 *,
@@ -152,18 +152,28 @@ body::after {
     }
 }
 
+/* Gallery sits under the grid and logo. Instead of masking the moving photos (slow),
+   a still layer in the page color fades the edges, so only the track has to move */
 .bg-gallery {
     position: fixed;
     inset: 0;
-    z-index: -3;
+    z-index: -6;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.3;
-    -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 75%);
+}
+
+.bg-gallery::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--theme);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 50%, transparent 20%, black 75%);
+    mask-image: radial-gradient(ellipse at 60% 50%, transparent 20%, black 75%);
+    transition: background-color var(--color-speed) var(--ease);
 }
 
 .bg-gallery-track {
+    opacity: 0.3;
     columns: 6 220px;
     column-gap: 18px;
     padding: 0 18px;
@@ -875,20 +885,18 @@ footer {
     }
 }
 
+/* Only opacity and transform animate here, since the browser can move those without repainting */
 .reveal {
     opacity: 0;
     transform: translateY(24px);
-    filter: blur(4px);
     transition: opacity 0.8s var(--ease),
         transform 0.8s var(--ease),
-        filter 0.8s var(--ease),
         box-shadow var(--speed) var(--ease);
 }
 
 .reveal.in {
     opacity: 1;
     transform: none;
-    filter: none;
 }
 
 @media (max-width: 900px) {
@@ -982,7 +990,8 @@ footer {
     html,
     header,
     .enter,
-    .version-tag {
+    .version-tag,
+    .bg-gallery::after {
         background-color: color-mix(in srgb, var(--theme) 30%, #000000);
     }
 
