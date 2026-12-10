@@ -39,12 +39,17 @@ bgLogo.setAttribute("aria-hidden", "true");
 bgLogo.textContent = "00";
 document.body.prepend(bgLogo);
 
+const bgGrid = document.createElement("div");
+bgGrid.className = "bg-grid";
+bgGrid.setAttribute("aria-hidden", "true");
+document.body.prepend(bgGrid);
+
 const bgGallery = document.createElement("div");
 bgGallery.className = "bg-gallery";
 bgGallery.setAttribute("aria-hidden", "true");
 const bgTrack = document.createElement("div");
 bgTrack.className = "bg-gallery-track";
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 2; i++) {
     document.querySelectorAll(".photo_grid img").forEach((photo) => {
         const img = document.createElement("img");
         img.src = photo.srcset.split(" ")[0];
@@ -251,7 +256,7 @@ function updateHeaderHeight() {
 new ResizeObserver(updateHeaderHeight).observe(header);
 
 // Simple interactive grid movement according to pointer moveme3nt
+// Moves only the grid layer, so the rest of the page doesn't get restyled on every mouse move
 window.addEventListener("pointermove", (event) => {
-    root.style.setProperty("--mouse-x", event.clientX * 0.05 + "px");
-    root.style.setProperty("--mouse-y", event.clientY * 0.05 + "px");
+    bgGrid.style.translate = event.clientX * 0.05 + "px " + event.clientY * 0.05 + "px";
 });
