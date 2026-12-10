@@ -262,3 +262,15 @@ new ResizeObserver(updateHeaderHeight).observe(header);
 window.addEventListener("pointermove", (event) => {
     bgGrid.style.translate = event.clientX * 0.05 + "px " + event.clientY * 0.05 + "px";
 });
+
+// Pause things that scroll out of view
+const pauseObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+        if (!entry.isIntersecting && entry.target.tagName === "VIDEO") {
+            entry.target.pause();
+        }
+    });
+});
+
+document.querySelectorAll(".photo_window, video").forEach((el) => pauseObserver.observe(el));
