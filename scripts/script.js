@@ -1,4 +1,4 @@
-// Interaction for 00.parts: section colors, sounds, background music and some tsubi club style motion
+// Some pretty basic interaction/respondance, will build on this
 const themes = {
     about: "#54cecc",
     music: "#4dc1ff",
@@ -16,16 +16,14 @@ const root = document.documentElement;
 const header = document.querySelector("header");
 const logoLink = document.querySelector("#logo");
 const bgm = document.querySelector("header audio");
-bgm.volume = 0.5; // music starts at half volume
+bgm.volume = 0.5;
 const sections = document.querySelectorAll("main > section");
 const navLinks = document.querySelectorAll("header li a");
 
 let sfxOn = true;
-let unlocked = false; // browsers only allow sound after the first click or key press
+let unlocked = false;
 let activeId = "about";
 
-
-// ---------- theme switching ----------
 function setTheme(id) {
     root.style.setProperty("--theme", themes[id]);
     if (id === "sound_design") {
@@ -35,25 +33,21 @@ function setTheme(id) {
     }
 }
 
-
-// ---------- decorations added to the page ----------
 const bgLogo = document.createElement("div");
 bgLogo.className = "bg-logo";
 bgLogo.setAttribute("aria-hidden", "true");
 bgLogo.textContent = "00";
 document.body.prepend(bgLogo);
 
-// big faded photo wall behind everything, made from the photos in the gallery
 const bgGallery = document.createElement("div");
 bgGallery.className = "bg-gallery";
 bgGallery.setAttribute("aria-hidden", "true");
 const bgTrack = document.createElement("div");
 bgTrack.className = "bg-gallery-track";
-// four copies so the wall is tall enough to drift up and loop without a gap
 for (let i = 0; i < 4; i++) {
     document.querySelectorAll(".photo_grid img").forEach((photo) => {
         const img = document.createElement("img");
-        img.src = photo.srcset.split(" ")[0]; // the small 400px copy
+        img.src = photo.srcset.split(" ")[0];
         img.alt = "";
         bgTrack.appendChild(img);
     });
@@ -85,7 +79,6 @@ document.body.appendChild(hud);
 const musicBtn = hud.querySelector(".music-btn");
 const sfxBtn = hud.querySelector(".sfx-btn");
 
-// number behind each title, vertical tab on each panel, fade-in on scroll
 sections.forEach((section, i) => {
     const h1 = section.querySelector("h1");
     h1.dataset.num = String(i + 1).padStart(2, "0");
@@ -102,8 +95,6 @@ sections.forEach((section, i) => {
     panel.style.transitionDelay = "0.1s";
 });
 
-
-// ---------- intro slam-in ----------
 function slamIn() {
     const targets = [logoLink, meta, ...Array.from(navLinks).map((a) => a.parentElement), bgm, hud, tag];
     targets.forEach((el, i) => {
@@ -112,8 +103,6 @@ function slamIn() {
     });
 }
 
-
-// ---------- sounds ----------
 function playSound(name) {
     if (!sfxOn || !unlocked) return;
     const sound = new Audio(sounds[name]);
@@ -141,9 +130,6 @@ sfxBtn.addEventListener("click", () => {
     sfxBtn.classList.toggle("on", sfxOn);
 });
 
-
-// ---------- background music (autoplay) ----------
-
 musicBtn.addEventListener("click", () => {
     if (bgm.paused) {
         bgm.play();
@@ -166,8 +152,6 @@ function startSite() {
     slamIn();
 }
 
-// Try to autoplay right away. If the browser blocks it, show a "click to enter"
-// screen so the music and sounds start on the first click.
 bgm.play().then(() => {
     startSite();
 }).catch(() => {
@@ -186,8 +170,7 @@ bgm.play().then(() => {
     window.addEventListener("keydown", go);
 });
 
-
-// ---------- which section is in view ----------
+// Using observer to determine which section is in view and change theme accordingly
 function setActive(id) {
     activeId = id;
     setTheme(id);
@@ -218,29 +201,24 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-// nav: preview the section color on hover, ping on click
 navLinks.forEach((a) => {
     const id = a.hash.replace("#", "");
     a.addEventListener("mouseenter", () => setTheme(id));
     a.addEventListener("mouseleave", () => setTheme(activeId));
     a.addEventListener("click", () => {
         a.classList.remove("ping");
-        void a.offsetWidth; // restarts the animation
+        void a.offsetWidth;
         a.classList.add("ping");
     });
 });
 
-
-// ---------- photography waterfall ----------
 const photoTrack = document.querySelector(".photo_track");
 
 if (photoTrack) {
-    // a hidden second copy of the photos makes the waterfall loop without a gap
     const copy = photoTrack.querySelector(".photo_grid").cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     photoTrack.appendChild(copy);
 
-    // click a photo to see it bigger, click again or press Esc to close
     const lightbox = document.createElement("div");
     lightbox.className = "lightbox";
     lightbox.hidden = true;
@@ -267,14 +245,12 @@ if (photoTrack) {
     });
 }
 
-// the gallery box sits just under the header, which can change height
 function updateHeaderHeight() {
     root.style.setProperty("--header-h", header.offsetHeight + "px");
 }
 new ResizeObserver(updateHeaderHeight).observe(header);
 
-
-// ---------- grid follows the pointer ----------
+// Simple interactive grid movement according to pointer moveme3nt
 window.addEventListener("pointermove", (event) => {
     root.style.setProperty("--mouse-x", event.clientX * 0.05 + "px");
     root.style.setProperty("--mouse-y", event.clientY * 0.05 + "px");
