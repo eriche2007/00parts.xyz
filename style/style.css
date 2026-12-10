@@ -14,7 +14,7 @@
     --text-secondary: #333333;
     --line: rgba(255, 255, 255, 0.25);
     --theme-dark: color-mix(in srgb, var(--theme), #000000 16%);
-    --panel-color: color-mix(in srgb, #000000 15%, transparent);
+    --panel-color: color-mix(in srgb, #000000 20%, transparent);
     --font-main: 'Planet_Kosmos', 'Archivo', sans-serif;
     --font-navbar: 'Archivo', sans-serif;
     --font-body: monospace;
@@ -475,8 +475,6 @@ section > h1::before {
     background-color: var(--panel-color);
     border-radius: 0 4px 4px 4px;
     box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
     transition: box-shadow var(--speed) var(--ease),
         transform var(--speed) var(--ease);
 }
@@ -598,8 +596,6 @@ section > h1::before {
         background-color: var(--panel-color);
         border-radius: 0 4px 4px 4px;
         box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
         font-size: 18px;
         overflow-wrap: anywhere;
         transition: box-shadow var(--speed) var(--ease),
@@ -646,8 +642,6 @@ section > h1::before {
     background-color: var(--panel-color);
     border-radius: 0 4px 4px 4px;
     box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.45);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
 
     h2 {
         margin-bottom: var(--pad-m);
@@ -771,8 +765,6 @@ footer {
     gap: var(--pad-l);
     padding: var(--pad-m);
     background-color: var(--panel-color);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
     font-family: var(--font-body);
     font-size: 0.85rem;
     text-transform: uppercase;
