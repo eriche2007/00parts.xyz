@@ -1,0 +1,390 @@
+/* I tried making a site that's somewhat similar to the style of an artist that I like! */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
+
+
+
+@font-face {
+    font-family: 'Planet_Kosmos';
+    src: url('../media/fonts/Planet_Kosmos.woff');
+}
+
+:root {
+    --theme: #81cdcd;
+    --text: #000000;
+    --text-secondary: #828282;
+    --line: #bababa;
+    --theme-dark: #222222;
+    --panel-color: color-mix(in srgb, #000000 15%, transparent);
+    --font-main: 'Planet_Kosmos', sans-serif;
+    --font-navbar: 'Archivo';
+    --font-body: monospace;
+    --pad-m: 0.5rem;
+    --pad-l: 1.5rem;
+    --pad-xl: 2.5rem;
+    --line: rgba(255, 255, 255, 0.2);
+    --mouse-x: 0;
+    --mouse-y: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+a:link,
+a:visited {
+    color: var(--text);
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a:visited {
+    text-decoration: overline;
+}
+
+a:hover {
+    text-decoration: underline;
+    animation: text-swell 0.5s ease forwards;
+
+    img {
+        animation: img-swell 0.3s ease forwards;
+    }
+}
+
+a:active {
+    text-decoration-color: beige;
+}
+
+#logo:hover img {
+    animation: img-swell 0.3s ease forwards;
+}
+
+@keyframes text-swell{
+    to {
+        transform: scale(1.2)
+    }
+}
+
+@keyframes img-swell{
+    to {
+        transform: scale(1.05);
+    }
+}
+
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--theme);
+    transition: background-color 0.3s ease-in-out;
+}
+
+body {
+    margin: 0px;
+    display: flow-root;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    background-image:
+        linear-gradient(to right, var(--line) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--line) 2px, transparent 2px);
+    background-size: 75px 75px;
+    background-position: calc(0 + var(--mouse-x)) calc(0 + var(--mouse-y));
+    background-attachment: fixed;
+
+    /* Little cool grid shifting animation, 75px so that it shifts seamlessly */
+    animation: shift-grid 5s linear infinite;
+}
+
+@keyframes shift-grid {
+    to {
+        background-position: 
+            var(--mouse-x) 
+            var(--mouse-y);
+    }
+}
+
+header {
+    /* position: fixed;
+    top: 0;
+    left: 0;
+    right: 0; */
+    position: sticky;
+    top: 0;
+    
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pad-l);
+    padding: var(--pad-m) var(--pad-l);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--theme);
+    transition: background-color 0.3s ease-in-out;
+    gap: 24px;
+
+   ul {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin: 0 0 0 48px;
+        padding: 0;
+        list-style: none;
+
+        li a {
+            display: inline-block;
+            padding: var(--pad-m);
+            color: var(--text);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: var(--font-navbar);
+            font-weight: 900;
+            font-stretch: 125%;
+            font-size: 30px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        li a:hover, li a:active {
+            text-decoration: underline;
+        }
+    }
+}
+
+header > a {
+    /* display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 20px solid var(--line); */
+    display: block;
+    width: auto;
+    height: auto;
+    border: none;
+    padding: 0;
+    margin-right: 48px;
+}
+
+header img {
+    display: block;
+    width: auto;
+    height: 40px;
+    object-fit: contain;
+}
+
+#logo {
+    padding: var(--pad-m);
+}
+
+
+main > section {
+    min-height: 75vh;
+    padding: 150px var(--pad-xl) 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    /* background-color: var(--theme); */
+}
+
+section > h1 {
+    align-content: center;
+    margin-left: var(--pad-xl);
+    padding: var(--pad-l);
+    font-family: var(--font-main);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--text);
+    margin-top: 1rem;
+    /* border-radius: 5px;
+    border: var(--line) 1px solid; */
+}
+
+#about {
+    margin-left: var(--pad-l);
+    padding: var(--pad-l);
+
+}
+
+#about > p {
+    margin-left: var(--pad-xl);
+    padding: var(--pad-l);
+    background-color: var(--panel-color);
+    border-radius: 5px;
+    border: var(--line) 10px solid;
+    max-width: 60%;
+
+    i {
+        font-style: normal;
+        color: var(--text-secondary);
+    }
+}
+
+#music {
+    margin-left: var(--pad-l);
+    padding: var(--pad-l);
+}
+
+.music_display, .sd_snippet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    img {
+        margin-left: var(--pad-l);
+        padding: var(--pad-l);
+        width: 400px;
+        height: auto;
+    }
+
+    
+    audio {
+        margin-left: var(--pad-l);
+        padding: var(--pad-l);
+        width: 640px;
+        height: auto;
+    }
+
+    p {
+        margin-left: var(--pad-l);
+        padding-left: var(--pad-l);
+        text-align: center;
+        width: 290px;
+        line-height: 1.5;
+    }
+}
+
+#sound_design {
+    margin-left: var(--pad-l);
+    padding: var(--pad-l);
+}
+
+.sd_snippet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    h1 {
+        color: var(--text);
+    }
+
+    
+    video {
+        margin-left: var(--pad-l);
+        padding: var(--pad-l);
+        width: 640px;
+        height: auto;
+    }
+
+    p {
+        margin-left: var(--pad-l);
+        padding-left: var(--pad-l);
+        text-align: center;
+        width: 290px;
+        line-height: 1.5;
+        color: var(--text);
+    }
+}
+
+
+footer {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--panel-color);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    padding: var(--pad-m);
+    gap: var(--pad-m);
+}
+
+
+@media (max-width: 600px) {
+    header {
+        position: static;
+        flex-wrap: wrap;
+        gap: var(--pad-m);
+
+        ul {
+            margin: 0;
+
+            li a {
+                font-size: 20px;
+            }
+        }
+
+        audio {
+            width: 100%;
+        }
+    }
+
+    header > a {
+        margin-right: 0;
+    }
+
+    #about,
+    #music,
+    #sound_design {
+        margin-left: 0;
+        padding: 4rem 1rem;
+    }
+
+    section > h1 {
+        margin-left: 0;
+        padding-left: 0;
+        font-size: 2rem;
+    }
+
+    #about > p {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    .music_display img,
+    .sd_snippet video {
+        width: 100%;
+        margin-left: 0;
+        padding: 0;
+    }
+
+    .music_display p,
+    .sd_snippet p {
+        width: auto;
+        margin-left: 0;
+        padding-left: 0;
+    }
+}
+
+@media (min-width: 600px) {
+    main > section {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+    }
+
+    #about > p {
+        max-width: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #ffffff !important;
+        --text-secondary: #bbbbbb;
+    }
+
+    html,
+    header {
+        background-color: color-mix(in srgb, var(--theme) 25%, black);
+    }
+}
